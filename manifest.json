@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Alarm",
+  "version": "1.0.0",
+  "description": "claude.ai 응답 완료 / NotebookLM 생성 완료 시 소리와 알림을 띄웁니다",
+  "permissions": ["notifications", "offscreen"],
+  "action": {
+    "default_title": "클릭하면 테스트 알림/소리 재생"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content-claude.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://notebooklm.google.com/*"],
+      "js": ["content-notebooklm.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
